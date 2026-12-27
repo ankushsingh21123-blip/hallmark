@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Walk through keyboard navigation and zoom checks by hand, take notes in this tab and download a Markdown review.">
+  <title>Review Lab · Keyboard and zoom worksheet</title>
+  <link rel="stylesheet" href="./review.css">
+  <script type="module" src="./worksheet.js"></script>
+</head>
+<body>
+  <header>
+    <strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4"/><path d="m7 11 3 3 6-7M7 22l3 3 6-7M19 12h6M19 23h6"/></svg>Review Lab</strong>
+    <a href="#report">Jump to report ↓</a>
+  </header>
+  <main>
+    <h1>Keyboard &amp; zoom</h1>
+    <p class="lead">Open your design in another tab. Walk through one task and record what happens here. This worksheet does no automatic testing.</p>
+    <noscript>Enable JavaScript to use the checklist and export a review.</noscript>
+    <div class="workspace">
+      <section aria-label="Manual review">
+        <label for="task">What are you testing?</label>
+        <input id="task" maxlength="150" autocomplete="off" placeholder="Example: guest checkout">
+        <label for="setup">Browser and display</label>
+        <input id="setup" maxlength="150" autocomplete="off" placeholder="Chrome, 1280 px, 200% zoom">
+        <p class="hint">Use a short description. Leave out private links and customer information.</p>
+        <div id="checks"></div>
+      </section>
+      <aside id="report" tabindex="-1" aria-labelledby="report-title">
+        <h2 id="report-title">Review report</h2>
+        <div id="counts" role="status" aria-atomic="true"></div>
+        <progress id="meter" aria-label="Checks marked"></progress>
+        <button id="resume" disabled>Next unchecked</button>
+        <button id="download" disabled>Download Markdown</button>
+        <p id="storage" class="hint"></p>
+        <p id="notice" role="status"></p>
+        <button id="reset" disabled>Clear worksheet</button>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <p>Independent addition to <a href="https://github.com/ankushsingh21123-blip/hallmark/tree/main/review-lab" rel="noreferrer">the Hallmark fork</a>.
+    <a href="https://github.com/Nutlope/hallmark" rel="noreferrer">Original Hallmark</a> by Together AI and the Hallmark contributors.</p>
+    <p>These observations cover one manual walkthrough. They do not establish accessibility compliance.</p>
+  </footer>
+  <dialog aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Clear this worksheet?</h2>
+    <p>Your marks and notes in this tab will be removed. Download a report first if you need a copy.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Keep working</button>
+      <button value="clear">Clear all</button>
+    </form>
+  </dialog>
+</body>
+</html>
